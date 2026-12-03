@@ -82,15 +82,27 @@ svg{display:block;width:100%;height:auto;max-height:min(64vh,640px);user-select:
 details{margin-top:14px}summary{font:700 15px Archivo,sans-serif;cursor:pointer}
 a{color:var(--green)}
 .foot{color:var(--muted);font-size:13px;margin-top:18px}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
+.crumbs button{border:0;background:none;padding:2px 0;color:var(--green);font-style:italic;font-size:14px}
+.crumbs button.hl{background:color-mix(in srgb,var(--amber) 35%,transparent);border-radius:6px;padding:2px 6px;color:var(--ink)}
+.crumbs span{font-style:italic;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0 0 10px;overflow:hidden}
+.tile img,.tile .noimg{width:100%;aspect-ratio:1;object-fit:cover;background:var(--seg);display:block;margin-bottom:8px}
+.tile .tl{padding:0 10px;font-weight:600;font-size:15px;line-height:1.3}
+.tile .tl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.tile .tc{padding:2px 10px 0;color:var(--muted);font-size:13px}
+.choice i{font-style:italic}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div><h1>Insect anatomy</h1><p class="lede">Learn the parts entomologists use to tell insects apart, then practice naming the order of real insects.</p></div>
+    <div><h1>Insect anatomy</h1><p class="lede">Learn the parts entomologists use to tell insects apart, then practice naming the order of real insects and explore the Bay Area’s butterflies.</p></div>
     <div class="score" id="score" hidden></div>
   </header>
-  <nav class="tabs" id="tabs"><button data-t="parts" class="on">Parts</button><button data-t="quiz">Order quiz</button></nav>
+  <nav class="tabs" id="tabs"><button data-t="parts" class="on">Parts</button><button data-t="quiz">Order quiz</button><button data-t="bfly">Butterflies</button></nav>
 
   <section id="parts">
     <div class="grid">
@@ -127,11 +139,35 @@ a{color:var(--green)}
     </div>
   </section>
 
+  <section id="bfly" hidden>
+    <div class="controls" style="max-width:520px">
+      <div class="seg" id="b-views"><button data-v="browse" class="on">Browse</button><button data-v="quiz">Quiz</button></div>
+    </div>
+    <div id="b-browse">
+      <div class="card" id="b-head"></div>
+      <div class="tiles" id="b-tiles"></div>
+    </div>
+    <div id="b-quiz" hidden>
+      <div class="grid">
+        <div>
+          <div class="controls">
+            <div class="seg" id="b-rank"><button data-v="family">Family</button><button data-v="subfamily">Subfamily</button><button data-v="genus">Genus</button></div>
+            <div class="seg" id="b-names"><button data-v="both">Both names</button><button data-v="sci">Scientific</button><button data-v="common">Common</button></div>
+          </div>
+          <div class="card" id="b-qcard"></div>
+        </div>
+        <div class="side"><div class="card" id="b-reveal"></div></div>
+      </div>
+    </div>
+  </section>
+
   <p class="foot">Drawings are simplified. The basic views show a generalized insect like a grasshopper; wings are drawn on one side there so the legs and abdomen stay visible. Quiz photos &copy; their iNaturalist observers, under the licenses shown.</p>
 </div>
 <script src="js/data.js"></script>
 <script src="js/views.js"></script>
 <script src="js/app.js"></script>
 <script src="js/quiz.js"></script>
+<script src="js/butterfly-notes.js"></script>
+<script src="js/butterflies.js"></script>
 </body>
 </html>

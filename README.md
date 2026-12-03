@@ -10,6 +10,8 @@ A phone-friendly trainer for learning insect anatomy and telling insect orders a
 
 **Order quiz:** a research-grade insect photo from [iNaturalist](https://www.inaturalist.org), mostly from the San Francisco Bay Area. Guess which of 12 orders it belongs to. Wrong answers explain how to tell the two orders apart. *Hard* mode always includes common lookalike orders among the choices.
 
+**Butterflies:** every butterfly family, subfamily, genus and species recorded within 120 km of San Francisco on iNaturalist, with hand-written ID notes for each family and subfamily. *Browse* goes down a level at a time (e.g. Nymphalidae › Nymphalinae › *Vanessa* › Painted Lady). *Quiz* shows a local sighting's photo and asks for its family, subfamily or genus. The tree is cached on the device for a week.
+
 Progress and settings are saved in the browser only.
 
 ## Running it
@@ -25,5 +27,7 @@ Links can open a view directly: `#cole`, `#wing`, `#quiz` and so on.
 - `js/views.js`: the SVG drawings. Each tappable shape has `data-k` set to its part key.
 - `js/app.js`: the parts trainer.
 - `js/quiz.js`: the order quiz, using the iNaturalist API.
+- `js/butterfly-notes.js`: ID notes for butterfly families and subfamilies.
+- `js/butterflies.js`: the Bay Area butterfly browser and quiz (iNaturalist `species_counts` + taxon ancestors).
 
 Quiz photos belong to their iNaturalist observers and are shown with the attribution and license that iNaturalist provides.

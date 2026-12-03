@@ -2,6 +2,8 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Jump (not glide) to an element: iPhone Safari cancels smooth scrolls when the page changes mid-scroll.
+const jumpTo = el => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 12) });
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 const Parts = (() => {
@@ -17,7 +19,7 @@ const Parts = (() => {
     const o = VIEW_INFO[view].order, d = ORDERS[o];
     $('info').innerHTML = `<h2><i>${esc(o)}</i></h2><div class="aka">${esc(d.common)}</div><p>${esc(d.marks)}</p><p class="eg">Tap a part of the ${esc(VIEW_INFO[view].label.toLowerCase())} to learn it.</p>`;
   }
-  function score() { const s = $('score'); s.hidden = mode === 'learn' || !$('quiz').hidden; s.innerHTML = `${got}/${tries}<small>${tries ? Math.round(100 * got / tries) + '% right' : 'this view'}</small>`; }
+  function score() { const s = $('score'); s.hidden = mode === 'learn' || $('parts').hidden; s.innerHTML = `${got}/${tries}<small>${tries ? Math.round(100 * got / tries) + '% right' : 'this view'}</small>`; }
   function chips() {
     const basics = ['body', 'head', 'leg'], orders = Object.keys(VIEW_INFO).filter(v => !basics.includes(v));
     const b = v => `<button class="chip${v === view ? ' on' : ''}" data-v="${v}">${esc(VIEW_INFO[v].label)}</button>`;
@@ -78,10 +80,12 @@ const Parts = (() => {
 // ----- tabs and links (#beetle-style names work too, e.g. #wing or #quiz) -----
 function tab(t) {
   $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  $('parts').hidden = t !== 'parts'; $('quiz').hidden = t !== 'quiz'; Parts.score();
-  if (t === 'quiz') { history.replaceState(null, '', '#quiz'); Quiz.start(); } else history.replaceState(null, '', '#' + Parts.view);
+  ['parts', 'quiz', 'bfly'].forEach(id => $(id).hidden = t !== id); $('score').hidden = true; Parts.score();
+  if (t === 'quiz') { history.replaceState(null, '', '#quiz'); Quiz.start(); }
+  else if (t === 'bfly') { history.replaceState(null, '', '#butterflies'); Bfly.start(); }
+  else history.replaceState(null, '', '#' + Parts.view);
 }
 $('tabs').onclick = e => { const t = e.target.dataset.t; if (t) tab(t); };
 const start = location.hash.slice(1);
 Parts.show(VIEWS[start] ? start : 'body');
-if (start === 'quiz') addEventListener('DOMContentLoaded', () => tab('quiz'));
+if (start === 'quiz' || start === 'butterflies') addEventListener('DOMContentLoaded', () => tab(start === 'quiz' ? 'quiz' : 'bfly'));

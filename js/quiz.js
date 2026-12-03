@@ -50,7 +50,7 @@ const Quiz = (() => {
     return { ans, obs: o, url: ph.url.replace('/square.', '/medium.'), credit: ph.attribution || 'iNaturalist observer',
              opts: shuffle([ans, ...distractors(ans)]) };
   }
-  async function show() {
+  async function show(scroll = false) {
     $('q-reveal').innerHTML = '<p class="hint">Which order is it? Look at the wings, antennae, legs and the shape of the body.</p>';
     $('q-card').innerHTML = '<div class="empty">Loading an insect&hellip;</div>';
     try { q = nextQ ? await nextQ : await build(); } catch (e) { q = null; }
@@ -59,6 +59,7 @@ const Quiz = (() => {
     $('q-card').innerHTML = `<div class="photo"><img src="${esc(q.url)}" alt="An insect to identify"><span class="credit">${esc(q.credit)}</span></div>
       <div class="prompt" style="padding:0 0 10px">Which order is this?</div>
       <div class="choices">${q.opts.map(n => { const l = label(n); return `<button class="choice" data-k="${n}">${esc(l.t)}${l.s ? `<small>${esc(l.s)}</small>` : ''}</button>`; }).join('')}</div>`;
+    if (scroll) jumpTo($('q-card'));       // back up to the new photo after reading the answer
     nextQ = build().catch(() => null);   // get the next photo ready while you look
   }
   function answer(btn) {
@@ -79,8 +80,8 @@ const Quiz = (() => {
       ${!ok ? `<div class="tip"><b>${esc(q.ans)} vs ${esc(picked)}.</b> ${esc(tip || ORDERS[picked].marks)}</div>` : ''}
       <button class="next" id="q-next">Next insect</button>
       ${d.view ? `<button class="ghost" id="q-diagram">See the ${esc(VIEW_INFO[d.view].label.toLowerCase())} diagram</button>` : ''}`;
-    $('q-next').onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); show(); };
-    if (d.view) $('q-diagram').onclick = () => { tab('parts'); Parts.show(d.view); scrollTo({ top: 0, behavior: 'smooth' }); };
+    $('q-next').onclick = () => show(true);
+    if (d.view) $('q-diagram').onclick = () => { tab('parts'); Parts.show(d.view); scrollTo({ top: 0 }); };
     if (innerWidth < 900) $('q-reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function headerScore() {
