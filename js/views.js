@@ -215,7 +215,7 @@ VIEWS.lepi = { vb: '0 0 400 330', svg: `
 
 // Butterfly wing veins, margins and cells (Comstock-Needham names). Right wings, body to the left.
 const WF = '#f6c98f', WF2 = '#f9dcb0', WC = '#fbe8cf';
-VIEWS.wing = { vb: '0 0 400 450', svg: `
+VIEWS.wing = { vb: '0 0 400 472', svg: `
   <g transform="translate(10,70)">
     ${F('hindwing', WF, 'M40,112 Q200,118 300,250 Q240,380 120,360 Q60,280 40,150 Z')}
     ${F('discal', WF2, 'M72,148 L186,176 L190,232 L80,168 Z')}
@@ -229,7 +229,7 @@ VIEWS.wing = { vb: '0 0 400 450', svg: `
   ${F('forewing', WF, 'M30,60 Q200,30 360,50 Q330,150 270,230 Q150,170 30,100 Z')}
   ${F('discal', WF2, 'M62,82 L192,78 L206,130 L64,98 Z')}
   ${F('cell', WC, 'M206,129 L298,189 L282,214 L172,122 Z')}
-  ${L('Sc', BK, 2, 'M34,66 Q130,52 230,42', 9)}
+  ${L('Sc', BK, 2, 'M34,74 Q130,64 228,44', 9)}
   ${L('R', BK, 2, 'M150,80 L290,44 M176,79 L312,45 M192,79 L300,60 L346,49 M300,60 L358,57 M196,86 L354,72', 9)}
   ${L('M', BK, 2, 'M198,98 L340,110 M202,113 L322,146 M206,129 L298,189', 9)}
   ${L('Cu', BK, 2, 'M172,122 L282,214 M128,112 L272,226', 9)}
@@ -238,4 +238,4 @@ VIEWS.wing = { vb: '0 0 400 450', svg: `
   ${L('termen', BK, 4, 'M360,50 Q330,150 270,230', 14)}
   ${L('inner', BK, 4, 'M270,230 Q150,170 30,100', 14)}
   ${Dot('apex', BK, 360, 50, 5, 13)}${Dot('tornus', BK, 270, 230, 5, 13)}
-  <text class="deco" x="44" y="440" font-size="12" style="fill:var(--muted)">Forewing above, hindwing below. Body would be on the left.</text>` };
+  <text class="deco" x="44" y="466" font-size="12" style="fill:var(--muted)">Forewing above, hindwing below. Body would be on the left.</text>` };
