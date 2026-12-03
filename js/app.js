@@ -60,10 +60,19 @@ const Parts = (() => {
     $('info').insertAdjacentHTML('beforeend', '<button class="next" id="next">Next part</button>');
     $('next').onclick = ask;
   }
+  // Is part k under the finger? Checks a fingertip-sized circle (about 14px) around the tap, not just the exact point,
+  // because thin, close-together parts like wing veins are narrower than a finger.
+  function nearTap(e, k, r = 14) {
+    const pts = [[0, 0]];
+    for (const d of [r / 2, r]) for (let a = 0; a < 8; a++) pts.push([Math.cos(a * Math.PI / 4) * d, Math.sin(a * Math.PI / 4) * d]);
+    return pts.some(([dx, dy]) => { const el = document.elementFromPoint(e.clientX + dx, e.clientY + dy);
+      return el && stage.contains(el) && el.closest(`[data-k="${k}"]`); });
+  }
   stage.addEventListener('click', e => {
-    const el = e.target.closest('[data-k]'); if (!el) return; const k = el.dataset.k;
+    const el = e.target.closest('[data-k]');
+    if (mode === 'find' && !done) { if (nearTap(e, target)) answer(target); else if (el) answer(el.dataset.k); return; }
+    if (!el) return; const k = el.dataset.k;
     if (mode === 'learn') { mark(k, 'sel'); card(k); }
-    else if (mode === 'find' && !done) answer(k);
   });
   $('info').addEventListener('click', e => { const b = e.target.closest('.choice'); if (b && !b.disabled) answer(b.dataset.k, b); });
   $('list').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; mark(b.dataset.k, 'sel'); card(b.dataset.k); });
@@ -74,7 +83,7 @@ const Parts = (() => {
     if (m === 'learn') learnStart(); else ask();
   };
   function show(v) { draw(v); if (mode === 'learn') learnStart(); else ask(); score(); history.replaceState(null, '', '#' + v); }
-  return { show, score, get view() { return view; } };
+  return { show, score, get view() { return view; }, _test(k) { target = k; done = false; mark(null); } }; // _test: lets automated tests pick the asked part
 })();
 
 // ----- tabs and links (#beetle-style names work too, e.g. #wing or #quiz) -----
